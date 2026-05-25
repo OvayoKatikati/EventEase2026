@@ -1,0 +1,75 @@
+@model EventBookingPOE.Models.Booking
+@{ ViewData["Title"] = "Booking Details"; }
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm me-3">Back</a>
+    <h2 class="fw-bold mb-0">Booking #@Model.BookingId</h2>
+    <div class="ms-auto d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.BookingId" class="btn btn-outline-primary btn-sm">Edit</a>
+        <a asp-action="Delete" asp-route-id="@Model.BookingId" class="btn btn-outline-danger btn-sm">Delete</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white pt-3">
+                <h5 class="fw-semibold mb-0">Client Details</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5 text-muted">Name</dt>
+                    <dd class="col-7">@Model.ClientName</dd>
+                    <dt class="col-5 text-muted">Email</dt>
+                    <dd class="col-7">@Model.ClientEmail</dd>
+                    <dt class="col-5 text-muted">Phone</dt>
+                    <dd class="col-7">@(Model.PhoneNumber ?? "—")</dd>
+                    <dt class="col-5 text-muted">Attendees</dt>
+                    <dd class="col-7">@Model.NumberOfAttendees</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white pt-3">
+                <h5 class="fw-semibold mb-0">Booking Summary</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5 text-muted">Venue</dt>
+                    <dd class="col-7">@Model.Venue?.Name</dd>
+                    <dt class="col-5 text-muted">Event</dt>
+                    <dd class="col-7">@Model.Event?.Name</dd>
+                    <dt class="col-5 text-muted">Booking Date</dt>
+                    <dd class="col-7">@Model.BookingDate.ToString("dd MMM yyyy")</dd>
+                    <dt class="col-5 text-muted">Total Amount</dt>
+                    <dd class="col-7 fw-bold">R @Model.TotalAmount.ToString("N2")</dd>
+                    <dt class="col-5 text-muted">Status</dt>
+                    <dd class="col-7">
+                        <span class="badge @(Model.Status == EventBookingPOE.Models.BookingStatus.Confirmed ? "bg-success" :
+                                             Model.Status == EventBookingPOE.Models.BookingStatus.Pending ? "bg-warning text-dark" :
+                                             Model.Status == EventBookingPOE.Models.BookingStatus.Cancelled ? "bg-danger" : "bg-info")">
+                            @Model.Status
+                        </span>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.SpecialRequests))
+    {
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white pt-3">
+                    <h5 class="fw-semibold mb-0">Special Requests</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-0">@Model.SpecialRequests</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

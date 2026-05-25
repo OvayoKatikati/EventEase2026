@@ -1,0 +1,96 @@
+@model EventBookingPOE.Models.Booking
+@{ ViewData["Title"] = "Edit Booking"; }
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm me-3">Back</a>
+    <h2 class="fw-bold mb-0">Edit Booking #@Model.BookingId</h2>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form asp-action="Edit" method="post">
+                    <input asp-for="BookingId" type="hidden" />
+                    <input asp-for="CreatedAt" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="VenueId" class="form-label fw-semibold">Venue</label>
+                            <select asp-for="VenueId" asp-items="@((SelectList)ViewData["VenueId"]!)" class="form-select">
+                                <option value="">-- Select Venue --</option>
+                            </select>
+                            <span asp-validation-for="VenueId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="EventId" class="form-label fw-semibold">Event</label>
+                            <select asp-for="EventId" asp-items="@((SelectList)ViewData["EventId"]!)" class="form-select">
+```
+
+---
+
+                                <option value="">-- Select Event --</option>
+                            </select>
+                            <span asp-validation-for="EventId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="BookingDate" class="form-label fw-semibold"></label>
+                            <input asp-for="BookingDate" type="date" class="form-control" />
+                            <span asp-validation-for="BookingDate" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="NumberOfAttendees" class="form-label fw-semibold"></label>
+                            <input asp-for="NumberOfAttendees" type="number" class="form-control" />
+                            <span asp-validation-for="NumberOfAttendees" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ClientName" class="form-label fw-semibold"></label>
+                            <input asp-for="ClientName" class="form-control" />
+                            <span asp-validation-for="ClientName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ClientEmail" class="form-label fw-semibold"></label>
+                            <input asp-for="ClientEmail" type="email" class="form-control" />
+                            <span asp-validation-for="ClientEmail" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="PhoneNumber" class="form-label fw-semibold"></label>
+                            <input asp-for="PhoneNumber" type="tel" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="TotalAmount" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text">R</span>
+                                <input asp-for="TotalAmount" type="number" step="0.01" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Status" class="form-label fw-semibold"></label>
+                            <select asp-for="Status" class="form-select">
+                                @foreach (EventBookingPOE.Models.BookingStatus s in Enum.GetValues(typeof(EventBookingPOE.Models.BookingStatus)))
+                                {
+                                    <option value="@s" selected="@(Model.Status == s)">@s</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="SpecialRequests" class="form-label fw-semibold"></label>
+                            <textarea asp-for="SpecialRequests" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
