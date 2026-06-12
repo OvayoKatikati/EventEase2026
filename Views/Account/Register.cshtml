@@ -1,0 +1,62 @@
+@model EventBookingPOE.Controllers.RegisterViewModel
+@{ ViewData["Title"] = "Register"; Layout = null; }
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — EventBookingPOE</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <style>
+        body { background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .register-card { border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.3); max-width: 440px; width: 100%; }
+        .register-header { background: linear-gradient(135deg, #1e1b4b, #4f46e5); border-radius: 20px 20px 0 0; padding: 2rem; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="register-card bg-white">
+    <div class="register-header">
+        <i class="bi bi-person-plus-fill text-white fs-1"></i>
+        <h3 class="text-white fw-bold mt-2">Create Account</h3>
+        <p class="text-white-50 mb-0">Join EventEase today</p>
+    </div>
+    <div class="p-4">
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label fw-semibold"></label>
+                <input asp-for="FullName" class="form-control" placeholder="Your full name" />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-semibold"></label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="your@email.com" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-semibold"></label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Min 6 characters" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword" class="form-label fw-semibold"></label>
+                <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Repeat password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                <i class="bi bi-person-check me-2"></i>Create Account
+            </button>
+        </form>
+        <hr />
+        <p class="text-center text-muted mb-0">
+            Already have an account?
+            <a asp-action="Login" class="text-primary fw-semibold">Sign in here</a>
+        </p>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

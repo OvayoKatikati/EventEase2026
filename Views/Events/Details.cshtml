@@ -1,0 +1,57 @@
+@model EventBookingPOE.Models.Event
+@{ ViewData["Title"] = Model.Name; }
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm me-3">Back</a>
+    <div>
+        <h2 class="fw-bold mb-0">@Model.Name</h2>
+        <small class="text-muted">@Model.EventDate.ToString("dd MMM yyyy") · @Model.EventType</small>
+    </div>
+    <div class="ms-auto d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.EventId" class="btn btn-outline-primary btn-sm">Edit</a>
+        <a asp-controller="Bookings" asp-action="Create" asp-route-eventId="@Model.EventId"
+           class="btn btn-success btn-sm">Book for this Event</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm overflow-hidden">
+            <img src="@(Model.ImageUrl ?? "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900")"
+                 alt="@Model.Name" class="img-fluid" style="max-height:350px;object-fit:cover;width:100%;" />
+            <div class="card-body">
+                <h5 class="fw-semibold mb-2">About this Event</h5>
+                <p class="text-muted">@(Model.Description ?? "No description provided.")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white pt-3">
+                <h5 class="fw-semibold mb-0">Event Details</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5 text-muted">Date</dt>
+                    <dd class="col-7">@Model.EventDate.ToString("dd MMM yyyy")</dd>
+                    <dt class="col-5 text-muted">Start Time</dt>
+                    <dd class="col-7">@Model.StartTime</dd>
+                    <dt class="col-5 text-muted">End Time</dt>
+                    <dd class="col-7">@Model.EndTime</dd>
+                    <dt class="col-5 text-muted">Type</dt>
+                    <dd class="col-7"><span class="badge bg-success-subtle text-success">@Model.EventType</span></dd>
+                    <dt class="col-5 text-muted">Max Attendees</dt>
+                    <dd class="col-7">@Model.MaxAttendees</dd>
+                    <dt class="col-5 text-muted">Ticket Price</dt>
+                    <dd class="col-7 fw-bold">R @Model.TicketPrice.ToString("N2")</dd>
+                    <dt class="col-5 text-muted">Status</dt>
+                    <dd class="col-7">
+                        <span class="badge @(Model.IsActive ? "bg-success" : "bg-secondary")">
+                            @(Model.IsActive ? "Active" : "Inactive")
+                        </span>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>

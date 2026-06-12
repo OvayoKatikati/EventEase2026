@@ -1,0 +1,168 @@
+@model IEnumerable<EventBookingPOE.Models.BookingViewModel>
+
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Bookings</h2>
+    <a asp-action="Create" class="btn btn-success ms-auto">
+        + New Booking
+    </a>
+</div>
+
+<!-- Search and Filter Panel -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white">
+        <h6 class="mb-0 fw-semibold">
+            <i class="bi bi-funnel me-2"></i>Search and Filter
+        </h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Index" method="get">
+            <div class="row g-3">
+
+                <!-- Search by ID or Event Name -->
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">
+                        Search by Booking ID or Event Name
+                    </label>
+                    <input type="text" name="searchTerm"
+                           class="form-control"
+                           placeholder="e.g. 5 or Tech Summit"
+                           value="@ViewBag.SearchTerm" />
+                </div>
+
+                <!-- Filter by Event Type -->
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">
+                        Event Type
+                    </label>
+                    <select name="eventType" class="form-select">
+                        <option value="">-- All Types --</option>
+                        @if (ViewBag.EventTypes != null)
+                        {
+                       foreach (var et in (IEnumerable<string>)ViewBag.EventTypes)
+{
+    var isSelected = ((string)ViewBag.EventType == et) ? " selected" : "";
+    <!option value="@et"@Html.Raw(isSelected)>@et</!option>
+}
+                        }
+                    </select>
+                </div>
+
+                <!-- Filter by Date From -->
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">
+                        Date From
+                    </label>
+                    <input type="date" name="dateFrom"
+                           class="form-control"
+                           value="@ViewBag.DateFrom" />
+                </div>
+
+                <!-- Filter by Date To -->
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">
+                        Date To
+                    </label>
+                    <input type="date" name="dateTo"
+                           class="form-control"
+                           value="@ViewBag.DateTo" />
+                </div>
+
+                <!-- Available Venues Only -->
+                <div class="col-md-1 d-flex align-items-end">
+                    <div class="form-check mb-2">
+                        <input type="checkbox" name="availableVenuesOnly"
+                               class="form-check-input"
+                               value="true"
+                               @(ViewBag.AvailableVenuesOnly == true ? "checked" : "") />
+                        <label class="form-check-label small">
+                            Available only
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-search me-1"></i>Search
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Clear Filters
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Results -->
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No bookings found matching your filters.
+    </div>
+}
+else
+{
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Event</th>
+                        <th>Event Date</th>
+                        <th>Venue</th>
+                        <th>Location</th>
+                        <th>Capacity</th>
+                        <th>Booking Date</th>
+                        <th>Total</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-secondary">
+                                    #@b.BookingId
+                                </span>
+                            </td>
+                            <td>@b.EventName</td>
+                            <td>@b.EventDate.ToString("dd MMM yyyy")</td>
+                            <td>@b.VenueName</td>
+                            <td>@b.Location</td>
+                            <td>@b.Capacity.ToString("N0")</td>
+                            <td>@b.BookingDate.ToString("dd MMM yyyy")</td>
+                            <td>R @b.TotalAmount.ToString("N2")</td>
+                            <td class="text-center">
+                                <a asp-action="Details"
+                                   asp-route-id="@b.BookingId"
+                                   class="btn btn-sm btn-outline-info">
+                                    Details
+                                </a>
+                                <a asp-action="Edit"
+                                   asp-route-id="@b.BookingId"
+                                   class="btn btn-sm btn-outline-warning">
+                                    Edit
+                                </a>
+                                <a asp-action="Delete"
+                                   asp-route-id="@b.BookingId"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer text-muted small">
+            Showing @Model.Count() booking(s)
+        </div>
+    </div>
+}

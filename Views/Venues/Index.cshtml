@@ -1,0 +1,99 @@
+@model IEnumerable<Venue>
+@{ ViewData["Title"] = "Venues"; }
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h2 class="fw-bold mb-1"><i class="bi bi-building me-2 text-primary"></i>Venues</h2>
+        <p class="text-muted mb-0">Manage all your event venues</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>Add Venue
+    </a>
+</div>
+
+<!-- Search / Filter Bar -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-2 align-items-end">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold small">Search</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="searchString" value="@ViewData["CurrentFilter"]"
+                           class="form-control" placeholder="Search by name or location…" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-check mt-4">
+                    <input class="form-check-input" type="checkbox" name="availableOnly"
+                           id="availableOnly" value="true"
+                           @(ViewData["AvailableOnly"] != null ? "checked" : "") />
+                    <label class="form-check-label" for="availableOnly">
+                        Available only
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">Filter</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5">
+        <i class="bi bi-building display-4 text-muted"></i>
+        <p class="mt-3 text-muted">No venues found. <a asp-action="Create">Add one now!</a></p>
+    </div>
+}
+else
+}{
+    <div class="row g-4">
+        @foreach (var venue in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card venue-card border-0 shadow-sm h-100">
+                    <div class="venue-img-wrap">
+                        <img src="@(venue.ImageUrl ?? "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=600")"
+                             alt="@venue.Name"
+                             class="card-img-top venue-card-img" />
+                        @if (!venue.IsAvailable)
+                        {
+                            <span class="venue-unavailable-badge">Unavailable</span>
+                        }
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold mb-1">@venue.Name</h5>
+                        <p class="text-muted small mb-2">
+                            <i class="bi bi-geo-alt me-1"></i>@venue.Location
+                        </p>
+                        <p class="card-text text-muted small flex-grow-1">
+                            @(venue.Description?.Length > 90 ? venue.Description[..90] + "…" : venue.Description)
+                        </p>
+                        <div class="d-flex gap-2 mb-3 flex-wrap">
+                            <span class="badge bg-primary-subtle text-primary">
+                                <i class="bi bi-people me-1"></i>@venue.Capacity guests
+                            </span>
+                            <span class="badge bg-success-subtle text-success">
+                                R @venue.PricePerDay.ToString("N0") / day
+                            </span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Details" asp-route-id="@venue.VenueId"
+                               class="btn btn-outline-primary btn-sm flex-grow-1">Details</a>
+                            <a asp-action="Edit" asp-route-id="@venue.VenueId"
+                               class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@venue.VenueId"
+                               class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+} 
